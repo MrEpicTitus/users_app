@@ -1,0 +1,92 @@
+###INICIALIZANDO PROYECTO
+
+# se crea el directorio
+mkdir codeWithJosh
+
+# se crea el .txt que documenta el proyecto
+touch coffeedoc.txt
+
+# se crea el virtual environment 
+python3 -m venv code_venv
+
+# se activa el venv
+source code_venv/bin/activate
+
+# se crea el documento .py
+touch codewith_j.py
+
+# se inicializa el proyecto en git
+git init
+
+# se crea el .gitignore
+touch .gitignore
+
+# se abre vscode
+code .
+
+#######################PROYECTO INICIALIZADO
+
+
+# Se establece la conección a manera de función
+# Step 1 - Setup / Initialize Database
+def get_connection(db_name):
+    try:
+        return sqlite3.connect(db_name)
+    except Exception as e:
+        print(f"Error:  {e}")
+        raise
+# Considero que puede ser un poco complicado, hay que prestar atención
+
+# Step 2 - Create a table in the database
+def create_table(connection):
+    querry = """
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY,
+        name TEXT NOT NULL,
+        age INTEGER,
+        email TEXT UNIQUE
+        )
+    """
+    try:
+        with connection:
+            connection.execute(querry)
+        print("Table was created succesfully!")
+    except Exception as e:
+        print(e)
+
+# Step 3 - Add User to the database
+def insert_user(connection, name:str, age:int, email:str):
+    querry = "INSERT INTO users (name, age, email) VALUES(?,?,?)"
+    try:
+        with connection:
+            connection.execute(querry, (name, age, email))
+        print("User: {name} was added to your database!")
+    except Exception as e:
+        print(e)
+# Prestar atención a {name} no se compila bien
+
+
+
+##########COLA DE PROYECTO
+
+def main():
+    connection = get_connection("subscribe.db")
+    # Create my table
+    try:
+        create_table(connection)
+
+        start = input("Enter Option (Add, Delete, Update, Search, Add Many):").lower()
+        if start == "add":
+            name = input("Enter name: ")
+            age = int(input(" Enter age: "))
+            email = input("Enter email: ")
+            insert_user(connection, name, age, email)
+    
+    finally:
+        connection.close()
+
+
+if __name__=="__main__":
+    main()
+
+
