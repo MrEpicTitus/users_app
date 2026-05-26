@@ -1,7 +1,12 @@
 # All of our imports
 import sqlite3
-from icecream import is as print
 
+connection = sqlite3.connect("codejosh.db")
+cursor = connection.cursor()
+
+#cursor.execute()
+
+connection.close()
 # Step 1 - Setup / Initialize Database
 
 # Step 2 - Create a table in the database
