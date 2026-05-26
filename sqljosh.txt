@@ -163,4 +163,14 @@ if __name__=="__main__":
     main()
 
 
+################### GITHUB ##############################
+# Ver ususarios y credenciales globales
+git config --list
+
+# Estableciendo conección con repositorio remoto (repositorio creado previamente)
+git remote add origin <htts/ssh de repositorio remoto> 
+
+# Realizando el git push
+git push -u origin main
+
 
